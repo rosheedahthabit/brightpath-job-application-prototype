@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Generated production output
+dist/
+build/
+out/
+.vite/
+coverage/
+
+# Local environment files
+.env
+.env.*
+
+# Vercel project metadata
+.vercel/
+
+# Local package stores
+v11/
+.pnpm-store/
+pnpm-store/
+
+# Microsoft Office temporary lock files
+~$*
+
+# Other temporary files and logs
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
