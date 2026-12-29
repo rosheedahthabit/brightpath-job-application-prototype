@@ -30,14 +30,26 @@ const jobDescription = [
   'We are looking for a Junior Content Writer to join our growing content team.',
 ];
 
+function withBasePath(url) {
+  return `${import.meta.env.BASE_URL}${url.replace(/^\/+/, '')}`;
+}
+
+function getRoutePath() {
+  const basePath = import.meta.env.BASE_URL;
+  const pathname = window.location.pathname;
+  if (basePath === '/') return pathname || '/';
+  if (!pathname.startsWith(basePath)) return '/';
+  return `/${pathname.slice(basePath.length)}` || '/';
+}
+
 function navigateTo(url) {
-  window.history.pushState({}, '', url);
+  window.history.pushState({}, '', withBasePath(url));
   window.dispatchEvent(new PopStateEvent('popstate'));
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function Link({ href, children, className = '', ...props }) {
-  return <a className={className} href={href} onClick={(event) => {
+  return <a className={className} href={withBasePath(href)} onClick={(event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     navigateTo(href);
@@ -145,7 +157,7 @@ function ProfilePage() {
         <section className="card profile-card"><h2>Work experience</h2><dl className="profile-list"><div><dt>Role</dt><dd>Content Intern</dd></div><div><dt>Company</dt><dd>MediaPoint</dd></div><div><dt>Dates</dt><dd>March 2025 – August 2025</dd></div><div><dt>Responsibilities</dt><dd>Assisted with writing blog posts and website content, researched topics for online articles, and proofread and edited written materials.</dd></div></dl></section>
         <section className="card profile-card"><h2>Skills</h2><ul className="tag-list">{skillOptions.slice(0, 7).map((skill) => <li key={skill}>{skill}</li>)}</ul></section>
         <section className="card profile-card"><h2>Additional information</h2><dl className="profile-list"><div><dt>Employment preference</dt><dd>Full-time</dd></div><div><dt>Workplace arrangement</dt><dd>Hybrid</dd></div><div><dt>Availability</dt><dd>Immediately</dd></div></dl></section>
-        <section className="card profile-card"><h2>Writing sample</h2><p>A fictional sample document for the application upload task.</p><a className="download-link" href="/Writing_Sample_John_Doe.docx" download>Download Writing_Sample_John_Doe.docx</a><p className="field-help">Select the downloaded file in the application’s upload field.</p></section>
+        <section className="card profile-card"><h2>Writing sample</h2><p>A fictional sample document for the application upload task.</p><a className="download-link" href={withBasePath('/Writing_Sample_John_Doe.docx')} download>Download Writing_Sample_John_Doe.docx</a><p className="field-help">Select the downloaded file in the application’s upload field.</p></section>
       </div>
       <div className="page-bottom-action"><Button onClick={() => navigateTo('/application')}>Start application</Button></div>
     </div>
@@ -444,11 +456,11 @@ const ResearcherPage = import.meta.env.DEV
   : null;
 
 export default function App() {
-  const [path, setPath] = useState(window.location.pathname);
+  const [path, setPath] = useState(getRoutePath);
   const [form, setForm] = useState(initialForm);
 
   useEffect(() => {
-    const onPopState = () => setPath(window.location.pathname);
+    const onPopState = () => setPath(getRoutePath());
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
